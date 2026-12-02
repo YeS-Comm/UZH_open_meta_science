@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Ye Sun">
-<meta name="dcterms.date" content="2026-10-16">
+<meta name="dcterms.date" content="2026-12-02">
 
 <title>Reproducibility Report</title>
 <style>
@@ -2224,6 +2224,8 @@ text-transform: uppercase; letter-spacing: .04em; color: #5a6570; white-space: n
 .part-label { font-family: system-ui, sans-serif; font-size: .78rem; text-transform: uppercase;
 letter-spacing: .05em; color: #5a6570; margin-bottom: -.6rem; }
 .sheet td, .sheet th { font-family: system-ui, sans-serif; font-size: .85rem; }
+.clicks { font-family: system-ui, sans-serif; font-size: .92rem; }
+.clicks strong { color: var(--accent); }
 </style>
 
 
@@ -2250,6 +2252,11 @@ letter-spacing: .05em; color: #5a6570; margin-bottom: -.6rem; }
   <li><a href="#how-specific-is-specific" id="toc-how-specific-is-specific" class="nav-link" data-scroll-target="#how-specific-is-specific">How specific is specific?</a></li>
   </ul></li>
   <li><a href="#what-a-strong-report-does" id="toc-what-a-strong-report-does" class="nav-link" data-scroll-target="#what-a-strong-report-does">What a strong report does</a></li>
+  <li><a href="#how-to-submit" id="toc-how-to-submit" class="nav-link" data-scroll-target="#how-to-submit">How to submit</a>
+  <ul class="collapse">
+  <li><a href="#what-your-repository-should-contain" id="toc-what-your-repository-should-contain" class="nav-link" data-scroll-target="#what-your-repository-should-contain">What your repository should contain</a></li>
+  <li><a href="#step-by-step" id="toc-step-by-step" class="nav-link" data-scroll-target="#step-by-step">Step by step</a></li>
+  </ul></li>
   <li><a href="#before-you-submit-a-checklist" id="toc-before-you-submit-a-checklist" class="nav-link" data-scroll-target="#before-you-submit-a-checklist">Before you submit: a checklist</a></li>
   <li><a href="#a-template-to-copy" id="toc-a-template-to-copy" class="nav-link" data-scroll-target="#a-template-to-copy">A template to copy</a></li>
   <li><a href="#common-questions" id="toc-common-questions" class="nav-link" data-scroll-target="#common-questions">Common questions</a></li>
@@ -2280,7 +2287,7 @@ letter-spacing: .05em; color: #5a6570; margin-bottom: -.6rem; }
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">16 October 2026</p>
+      <p class="date">2 December 2026</p>
     </div>
   </div>
   
@@ -2297,7 +2304,7 @@ letter-spacing: .05em; color: #5a6570; margin-bottom: -.6rem; }
 <tbody>
 <tr class="odd">
 <td>Due</td>
-<td>Week 7 · Wednesday 28 October 2026</td>
+<td><strong>Friday 4 December 2026</strong></td>
 </tr>
 <tr class="even">
 <td>Weight</td>
@@ -2308,6 +2315,10 @@ letter-spacing: .05em; color: #5a6570; margin-bottom: -.6rem; }
 <td>1,000 – 1,500 words, plus appendices</td>
 </tr>
 <tr class="even">
+<td>Submit</td>
+<td>A GitHub repository shared with me (see <a href="#how-to-submit">How to submit</a>)</td>
+</tr>
+<tr class="odd">
 <td>You will need</td>
 <td>R, RStudio, and Quarto (see the <em>Setting up</em> tab of the <a href="resources.html">resources page</a>)</td>
 </tr>
@@ -2449,7 +2460,7 @@ letter-spacing: .05em; color: #5a6570; margin-bottom: -.6rem; }
 <h2 class="anchored" data-anchor-id="set-up-a-clean-workspace-and-start-a-log">Set up a clean workspace and start a log</h2>
 <ol type="1">
 <li>Create a new <strong>RStudio Project</strong> for this assignment, in its own folder.</li>
-<li>Put the downloaded files in <code>data/raw/</code> and the scripts in <code>code/</code>. <strong>Never edit the original files.</strong> If you must change a script, save your version under a new name.</li>
+<li>Put the downloaded data in <code>data/raw/</code> and the scripts in <code>code/original/</code>. <strong>Never edit the original files.</strong> If you must change a script, save your version in <code>code/modified/</code>.</li>
 <li>Start a <strong>reproduction log</strong>: a plain document where you note, as you go, what you tried, what happened, and how long it took. Copy every error message exactly.</li>
 </ol>
 <p>The log is the most valuable thing you will produce. Most of your report will be written from it, and it is far easier to keep notes now than to remember later.</p>
@@ -2751,6 +2762,86 @@ The script points to a folder on the author’s own computer. Changed the path t
 </tbody>
 </table>
 </section>
+<section id="how-to-submit" class="level1">
+<h1>How to submit</h1>
+<p>Submit everything in a <strong>GitHub repository</strong> and share it with me. You do not need Zenodo for this assignment. Zenodo freezes a finished piece of work and gives it a DOI, which we will use for your final project. Here the data belong to other authors and already have a permanent home, so a GitHub repository is all you need.</p>
+<section id="what-your-repository-should-contain" class="level2">
+<h2 class="anchored" data-anchor-id="what-your-repository-should-contain">What your repository should contain</h2>
+<pre class="text"><code>repro-report-yourname/
+├── README.md         ← what is here and how to run it
+├── report.qmd        ← your report (log in the appendix)
+├── report.html       ← the rendered report
+├── code/
+│   ├── original/     ← authors&#39; scripts, as downloaded
+│   └── modified/     ← your edited copies, if any
+└── data/
+    └── raw/          ← authors&#39; data, unchanged</code></pre>
+<p>This is the same structure you set up in Step 2. Keeping the authors’ scripts untouched in <code>code/original/</code> lets anyone see the difference between what was shared and what it took to make it run.</p>
+<p><strong>The README</strong> is the first thing anyone sees. Keep it short, but include:</p>
+<ul>
+<li>the full citation of the paper you reproduced, with its DOI;</li>
+<li>a link to the original data and code (e.g., the authors’ OSF or Dataverse page);</li>
+<li>one sentence on what each folder contains;</li>
+<li>how to run your reproduction: which file to open first, and in what order.</li>
+</ul>
+<p><strong>The data are someone else’s work</strong>, so check the licence on the original repository before copying them into yours.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">If the data…</th>
+<th style="text-align: left;">Then…</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">have an open licence (e.g., CC-BY, CC0)</td>
+<td style="text-align: left;">Copy them into <code>data/raw/</code>, unchanged, and name the source and licence in the README.</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">have no licence, or a restrictive one</td>
+<td style="text-align: left;">Do <strong>not</strong> upload them. In the README, give the link and say exactly which files to download and where to put them.</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">are very large (more than 25 MB per file)</td>
+<td style="text-align: left;">Do not upload them either. Give the link and instructions instead.</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="step-by-step" class="level2">
+<h2 class="anchored" data-anchor-id="step-by-step">Step by step</h2>
+<p>You do not need to use Git on the command line. Everything below works in the browser.</p>
+<div class="clicks">
+<ol type="1">
+<li>Sign in at <a href="https://github.com" class="uri">https://github.com</a> (create a free account if you have none).</li>
+<li>Click <strong>+</strong> (top right) → <strong>New repository</strong>.</li>
+<li>Name it <code>repro-report-yourname</code>. Choose <strong>Private</strong>. Tick <strong>Add a README file</strong>. Click <strong>Create repository</strong>.</li>
+<li>To add files: click <strong>Add file</strong> → <strong>Upload files</strong>, and drag in your files. To keep the folder structure, drag whole folders from your computer into the upload area. Write a short note (e.g., “Add report and code”) and click <strong>Commit changes</strong>.</li>
+<li>Edit the README directly on GitHub: click on it, then on the pencil icon.</li>
+<li>Share the repository with me: <strong>Settings</strong> → <strong>Collaborators</strong> → <strong>Add people</strong> → enter <strong>yes-comm</strong> → send the invitation.</li>
+<li>Email me the link to your repository by <strong>Friday 4 December</strong>.</li>
+</ol>
+</div>
+<p>If you change something after submitting, upload the new version the same way. GitHub keeps the earlier one, so nothing is lost.</p>
+<div class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+<span class="screen-reader-only">Note</span>Private or public?
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Private is fine for this assignment. You are welcome to make the repository public once the report is finished: it is good practice, and a careful reproduction attempt is a useful contribution. If you do, keep the tone of your report factual. You are describing what was shared, not judging the authors.</p>
+</div>
+</div>
+</section>
+</section>
 <section id="before-you-submit-a-checklist" class="level1">
 <h1>Before you submit: a checklist</h1>
 <ul class="task-list">
@@ -2764,38 +2855,41 @@ The script points to a folder on the author’s own computer. Changed the path t
 <li><label><input type="checkbox">The appendix includes my log and the output of <code>sessionInfo()</code>.</label></li>
 <li><label><input type="checkbox">The main text is between 1,000 and 1,500 words.</label></li>
 <li><label><input type="checkbox">The report renders from my Quarto file without errors.</label></li>
+<li><label><input type="checkbox">My repository has a README, <code>report.qmd</code>, <code>report.html</code>, the authors’ original scripts, and my modified copies.</label></li>
+<li><label><input type="checkbox">I checked the data licence and either uploaded the data or explained how to get them.</label></li>
+<li><label><input type="checkbox">I invited <strong>yes-comm</strong> as a collaborator and emailed the link.</label></li>
 </ul>
 </section>
 <section id="a-template-to-copy" class="level1">
 <h1>A template to copy</h1>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> &quot;Reproducibility Report&quot;</span></span>
-<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> &quot;Reproducing [Author, Year]&quot;</span></span>
-<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> &quot;Your Name&quot;</span></span>
-<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. The paper and the result</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Full citation. Why this paper. Which result: table with</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="co">     what / where in the paper / published value --&gt;</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. What was shared</span></span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Files available, README, documentation, licence --&gt;</span></span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. What I did</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Steps taken; numbered list of changes; time spent --&gt;</span></span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Results</span></span>
-<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Comparison table: what / published / reproduced / match?</span></span>
-<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a><span class="co">     Overall label: reproduced / minor / major / could not --&gt;</span></span>
-<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Diagnosis</span></span>
-<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- What worked, what did not, what information was missing --&gt;</span></span>
-<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Lessons for my own project</span></span>
-<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## Appendix</span></span>
-<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Reproduction log; list of changes; sessionInfo() output --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="an">title:</span><span class="co"> &quot;Reproducibility Report&quot;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="an">subtitle:</span><span class="co"> &quot;Reproducing [Author, Year]&quot;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="an">author:</span><span class="co"> &quot;Your Name&quot;</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="an">format:</span><span class="co"> html</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="co">---</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="fu">## 1. The paper and the result</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Full citation. Why this paper. Which result: table with</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a><span class="co">     what / where in the paper / published value --&gt;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a><span class="fu">## 2. What was shared</span></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Files available, README, documentation, licence --&gt;</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a><span class="fu">## 3. What I did</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Steps taken; numbered list of changes; time spent --&gt;</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a><span class="fu">## 4. Results</span></span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Comparison table: what / published / reproduced / match?</span></span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a><span class="co">     Overall label: reproduced / minor / major / could not --&gt;</span></span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a><span class="fu">## 5. Diagnosis</span></span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- What worked, what did not, what information was missing --&gt;</span></span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a><span class="fu">## 6. Lessons for my own project</span></span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a><span class="fu">## Appendix</span></span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a><span class="co">&lt;!-- Reproduction log; list of changes; sessionInfo() output --&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="common-questions" class="level1">
 <h1>Common questions</h1>
