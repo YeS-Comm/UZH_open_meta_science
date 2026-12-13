@@ -1,0 +1,67 @@
+---
+title: "Data Sharing in Two Communication Journals, 2020–2024"
+subtitle: "An example manuscript (invented data)"
+author: "Your Name"
+format:
+  html:
+    embed-resources: true
+    toc: false
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+# Run the whole analysis script. It reads the raw data, cleans it,
+# and creates every object used below (n_total, tbl_practices, ...).
+source("analysis.R")
+```
+
+<!--
+This is an example of how a manuscript uses the results of analysis.R.
+Only the parts that involve R are shown; the rest of the paper is ordinary text.
+Look at the source (.qmd) file side by side with the rendered page.
+-->
+
+## Method
+
+### Corpus
+
+We coded all quantitative empirical articles published in *Journal of Communication* and *Communication Research* from 2020 to 2024 (*N* = `r n_total`).
+
+<!-- Optional: insert a flow diagram made in any program, saved as an image: -->
+<!-- ![Flow diagram of article selection](flow-diagram.png){#fig-flow} -->
+
+## Results
+
+### RQ1: How common are data-availability statements?
+
+Fewer than half of the articles included a data-availability statement: `r n_statement` of `r n_total` articles (`r pct_statement`%). @tbl-practices shows how often each open-science practice appeared.
+
+```{r}
+#| label: tbl-practices
+#| tbl-cap: "Open-science practices in the corpus"
+knitr::kable(tbl_practices, row.names = FALSE)
+```
+
+### RQ2: Where are the data said to be?
+
+Of the `r n_statement` articles with a statement, `r n_request` (`r round(100 * n_request / n_statement)`%) said that data were available on request, rather than in a repository.
+
+### RQ3: Did working data links become more common?
+
+The share of articles with a working data link did not rise steadily over the period (@fig-year).
+
+```{r}
+#| label: fig-year
+#| fig-cap: "Share of articles with a working data link, by publication year. Number of articles per year: 2020, 15; 2021, 5; 2022, 9; 2023, 14; 2024, 17."
+#| fig-width: 6
+#| fig-height: 3.5
+barplot(link_pct,
+        ylim = c(0, 100),
+        col = "#0f4c81",
+        xlab = "Publication year",
+        ylab = "Articles with a working link (%)")
+```
